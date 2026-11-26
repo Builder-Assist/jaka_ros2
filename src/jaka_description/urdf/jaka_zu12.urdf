@@ -293,15 +293,17 @@
     <child link="Link_0"/>
   </joint>
 
-  <joint name="joint_1" type="continuous">
+  <!-- Schneider Lexium Cobot 12 kg (JAKA Zu12): J1, J5, J6 limited to +-270 deg (standard range;
+       +-360 deg only with a lifetime restriction, see jaka_zu12_extended.urdf). -->
+  <joint name="joint_1" type="revolute">
     <origin xyz="0 0 0.10265" rpy="0 0 0" />
     <parent link="Link_0" />
     <child link="Link_1" />
     <axis xyz="0 0 1" />
-    <limit lower="-6.28" upper="6.28" effort="2000" velocity="2.09" />
+    <limit lower="-4.7124" upper="4.7124" effort="2000" velocity="2.09" />
   </joint>
   
-  <joint name="joint_2" type="continuous">
+  <joint name="joint_2" type="revolute">
     <origin xyz="0 0 0" rpy="1.5708 0 0" />
     <parent link="Link_1" />
     <child link="Link_2" />
@@ -309,7 +311,7 @@
     <limit lower="-1.48" upper="4.62" effort="8000" velocity="2.09" />  
   </joint>
 
-  <joint name="joint_3" type="continuous">
+  <joint name="joint_3" type="revolute">
     <origin xyz="0.595 0 0" rpy="0 0 0" />
     <parent link="Link_2" />
     <child link="Link_3" />
@@ -317,7 +319,7 @@
     <limit lower="-3.05" upper="3.05" effort="8000" velocity="2.09" />
   </joint>
 
-  <joint name="joint_4" type="continuous">
+  <joint name="joint_4" type="revolute">
     <origin xyz="0.5715 0 -0.1315" rpy="0 0 0" />
     <parent link="Link_3" />
     <child link="Link_4" />
@@ -325,20 +327,20 @@
     <limit lower="-1.48" upper="4.62" effort="2000" velocity="3.14" />
   </joint>
 
-  <joint name="joint_5" type="continuous">
+  <joint name="joint_5" type="revolute">
     <origin xyz="0 -0.115 0" rpy="1.5708 0 0" />
     <parent link="Link_4" />
     <child link="Link_5" />
     <axis xyz="0 0 1" />
-    <limit lower="-6.28" upper="6.28" effort="3000" velocity="3.14" />
+    <limit lower="-4.7124" upper="4.7124" effort="3000" velocity="3.14" />
   </joint>
 
-  <joint name="joint_6" type="continuous">
+  <joint name="joint_6" type="revolute">
     <origin xyz="0 0.1035 0" rpy="-1.5708 0 0" />
     <parent link="Link_5" />
     <child link="Link_6" />
     <axis xyz="0 0 1" />
-    <limit lower="-6.28" upper="6.28" effort="1000" velocity="3.14" />
+    <limit lower="-4.7124" upper="4.7124" effort="1000" velocity="3.14" />
   </joint>
 
   <transmission name="trans_joint_1">
